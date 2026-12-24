@@ -1,0 +1,305 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مِعيار | اختبار القدرات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:Tahoma,Arial,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.topbar{height:72px;background:#08766e;color:white;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;gap:12px}
+.brand{font-size:23px;font-weight:bold}
+.top-info{display:flex;align-items:center;gap:18px;font-size:14px}
+.timer{background:#075e59;padding:10px 18px;border-radius:8px;font-size:21px;direction:ltr}
+.exit{background:transparent;border:1px solid #91c9c4;color:white;border-radius:9px;padding:10px 18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:0;margin:10px;border:1px solid #cbd3d8;border-radius:17px;overflow:hidden;min-height:calc(100vh - 92px)}
+.main{display:flex;flex-direction:column;min-width:0}
+.tools{height:84px;border-bottom:1px solid #d4dadd;display:flex;align-items:center;padding:20px 30px;gap:8px;color:#111}
+.tools button{width:52px;height:52px;border:1px solid #aebbc2;background:#fff;border-radius:7px;font-size:18px;color:#111}
+.tools button.active{border:2px solid #078e85;color:#078e85}
+.tools span{font-size:14px;margin-right:5px}
+.question-area{padding:26px 20px;flex:1}
+.question-title{text-align:right;font-size:21px;font-weight:bold;margin:0 0 20px;min-height:30px}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{width:100%;min-height:66px;border:1px solid #aab6bd;border-radius:16px;background:white;color:#111;display:flex;align-items:center;justify-content:flex-start;padding:10px 16px;text-align:right;font-size:19px;gap:12px}
+.option .letter{width:43px;height:43px;flex:0 0 43px;border:1px solid #9eabb3;border-radius:50%;display:grid;place-items:center;background:#f4f6f7}
+.option.selected{border:2px solid #078e85;background:#f0faf9}
+.review-row{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.review-check{background:#fff8e9;border:1px solid #d6c49b;color:#66552c;padding:17px;border-radius:12px;flex:1;text-align:right;font-size:16px}
+.bookmark{width:58px;height:58px;border:0;border-radius:12px;background:#f0f2f4;font-size:25px;color:#263746}
+.bookmark.on{background:#e1f5f2;color:#078e85}
+.bottom-nav{height:98px;border-top:1px solid #d4dadd;display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.nav-btn{border:0;border-radius:15px;padding:18px 27px;background:#07988e;color:white;font-size:17px;font-weight:bold}
+.nav-btn:disabled{background:#f4f5f6;color:#aeb4b8;border:1px solid #dce1e4;cursor:not-allowed}
+.sidebar{border-right:1px solid #cbd3d8;display:flex;flex-direction:column;min-width:0}
+.side-title{height:164px;display:grid;place-items:center;border-bottom:1px solid #d4dadd;font-size:27px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:12px 10px;margin:10px;border:1px solid #d4dadd}
+.stat{text-align:center;font-size:12px;line-height:1.7}
+.stat strong{display:block;color:white;font-size:17px;padding:6px 2px;margin:0 auto 4px;width:38px;background:#c6533e}
+.stat:nth-child(2) strong{background:#078f88}
+.stat:nth-child(3) strong{background:#3784ad}
+.stat:nth-child(4) strong{background:#333}
+.map{margin:0 10px 10px;padding:10px;border:1px solid #d4dadd;display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.map button{height:37px;border:0;background:#c6533e;color:white;font-weight:bold;font-size:13px}
+.map button.current{background:#3784ad}
+.map button.answered{background:#078f88}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 12px}
+.side-actions button{border:0;border-radius:9px;padding:13px 5px;background:#07988e;color:white;font-weight:bold;font-size:14px}
+.side-actions .danger{background:#c94e3d}
+.progress{text-align:center;font-size:20px;padding:12px}
+.modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal.show{display:flex}
+.modal-card{background:white;color:#111;border-radius:14px;padding:24px;max-width:440px;width:100%;line-height:1.9}
+.modal-card button{background:#07988e;color:white;border:0;border-radius:8px;padding:11px 22px;margin-top:12px}
+@media(max-width:760px){
+.topbar{padding:8px 12px;height:auto;flex-wrap:wrap}
+.brand{font-size:18px}.top-info{gap:8px;font-size:12px}
+.layout{display:flex;flex-direction:column;margin:5px}
+.sidebar{order:0;border-right:0;border-bottom:1px solid #ccc}
+.side-title{height:65px;font-size:21px}
+.stats{margin:7px}.map{grid-template-columns:repeat(6,1fr)}
+.main{order:1}.tools{height:65px;padding:10px}
+.tools button{height:42px;width:45px}
+.question-area{padding:20px 12px}
+.question-title{font-size:18px}
+.option{font-size:16px;min-height:58px}
+.bottom-nav{height:75px;padding:10px}
+.nav-btn{padding:14px 18px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">محاكي نظام نمر</div>
+  <div class="top-info">
+    <span id="sectionLabel">القسم 1 من 5</span>
+    <div class="timer" id="timer">27:00</div>
+    <button class="exit" onclick="showModal('هل تريد الخروج من الاختبار؟')">خروج</button>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="main">
+    <div class="tools">
+      <button onclick="changeFont(2)">أ+</button>
+      <button class="active" onclick="resetFont()">أ</button>
+      <button onclick="changeFont(-2)">أ-</button>
+      <span>حجم الخط</span>
+    </div>
+
+    <section class="question-area">
+      <h2 class="question-title" id="questionTitle">سيتم إضافة نص السؤال هنا</h2>
+      <div class="options" id="options"></div>
+
+      <div class="review-row">
+        <button class="bookmark" id="bookmark" onclick="toggleBookmark()" title="علامة مرجعية">♧</button>
+        <label class="review-check">
+          <input type="checkbox" id="review" onchange="toggleReview()">
+          أضف هذا السؤال إلى قائمة المراجعة
+        </label>
+      </div>
+    </section>
+
+    <footer class="bottom-nav">
+      <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+      <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">السؤال السابق</button>
+    </footer>
+  </main>
+
+  <aside class="sidebar">
+    <div class="side-title">المعلومات الشخصية</div>
+
+    <div class="stats">
+      <div class="stat"><strong id="remaining">24</strong>باقي من القسم</div>
+      <div class="stat"><strong id="answered">0</strong>تمت الإجابة</div>
+      <div class="stat"><strong id="visited">1</strong>تمت زيارته</div>
+      <div class="stat"><strong id="unvisited">23</strong>لم تتم زيارته</div>
+    </div>
+
+    <div class="map" id="questionMap"></div>
+
+    <div class="side-actions">
+      <button onclick="showModal('تعليمات القسم: لديك 27 دقيقة للإجابة عن أسئلة هذا القسم. عند انتهاء الوقت ينتقل الاختبار تلقائيًا للقسم التالي.')">تعليمات القسم</button>
+      <button onclick="showModal('تعليمات الاختبار: يتكون الاختبار من خمسة أقسام، في كل قسم 24 سؤالًا.')">تعليمات الاختبار</button>
+      <button class="danger" onclick="finishSection()">إنهاء الاختبار</button>
+      <button onclick="showModal('ستضاف المعادلات في هذه النافذة.')">معادلات</button>
+    </div>
+
+    <div class="progress">
+      إجابات القسم
+      <div id="progress">٠/٢٤</div>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <p id="modalText"></p>
+    <button onclick="closeModal()">إغلاق</button>
+  </div>
+</div>
+
+<script>
+const SECTION_COUNT = 5;
+const QUESTIONS_PER_SECTION = 24;
+const SECTION_SECONDS = 27 * 60;
+
+let section = 0;
+let current = 0;
+let seconds = SECTION_SECONDS;
+let fontSize = 19;
+let answers = Array.from({length:SECTION_COUNT},()=>Array(QUESTIONS_PER_SECTION).fill(null));
+let visited = Array.from({length:SECTION_COUNT},()=>Array(QUESTIONS_PER_SECTION).fill(false));
+let bookmarks = Array.from({length:SECTION_COUNT},()=>Array(QUESTIONS_PER_SECTION).fill(false));
+let reviews = Array.from({length:SECTION_COUNT},()=>Array(QUESTIONS_PER_SECTION).fill(false));
+let locked = Array(SECTION_COUNT).fill(false);
+let timerInterval;
+
+const questions = Array.from({length:SECTION_COUNT},()=> 
+  Array.from({length:QUESTIONS_PER_SECTION},()=>({
+    title:"",
+    options:["","","",""],
+    type:""
+  }))
+);
+
+const letters=["أ","ب","ج","د"];
+
+function render(){
+  visited[section][current]=true;
+  const q=questions[section][current];
+  document.getElementById("sectionLabel").textContent=`القسم ${section+1} من ${SECTION_COUNT}`;
+  document.getElementById("questionTitle").textContent=q.title || "سيتم إضافة نص السؤال هنا";
+  document.getElementById("questionTitle").style.fontSize=(fontSize+2)+"px";
+
+  const options=document.getElementById("options");
+  options.innerHTML="";
+  q.options.forEach((value,i)=>{
+    const btn=document.createElement("button");
+    btn.className="option"+(answers[section][current]===i?" selected":"");
+    btn.style.fontSize=fontSize+"px";
+    const letter=document.createElement("span");
+    letter.className="letter";
+    letter.textContent=letters[i];
+    const text=document.createElement("span");
+    text.textContent=value || "سيضاف الخيار هنا";
+    btn.append(letter,text);
+    btn.onclick=()=>selectAnswer(i);
+    options.appendChild(btn);
+  });
+
+  document.getElementById("bookmark").classList.toggle("on",bookmarks[section][current]);
+  document.getElementById("review").checked=reviews[section][current];
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").textContent=current===23?"إنهاء القسم":"السؤال التالي";
+  updateStats();
+  renderMap();
+}
+
+function selectAnswer(i){
+  answers[section][current]=i;
+  render();
+}
+
+function nextQuestion(){
+  if(current<23){current++;render();}
+  else finishSection();
+}
+function prevQuestion(){
+  if(current>0){current--;render();}
+}
+function toggleBookmark(){
+  bookmarks[section][current]=!bookmarks[section][current];
+  render();
+}
+function toggleReview(){
+  reviews[section][current]=document.getElementById("review").checked;
+}
+function updateStats(){
+  const a=answers[section].filter(x=>x!==null).length;
+  const v=visited[section].filter(Boolean).length;
+  document.getElementById("answered").textContent=a;
+  document.getElementById("remaining").textContent=24-a;
+  document.getElementById("visited").textContent=v;
+  document.getElementById("unvisited").textContent=24-v;
+  document.getElementById("progress").textContent=`${a}/24`;
+}
+function renderMap(){
+  const map=document.getElementById("questionMap");
+  map.innerHTML="";
+  for(let i=0;i<24;i++){
+    const b=document.createElement("button");
+    b.textContent=i+1;
+    if(answers[section][i]!==null)b.classList.add("answered");
+    if(i===current)b.classList.add("current");
+    b.onclick=()=>{current=i;render();};
+    map.appendChild(b);
+  }
+}
+function changeFont(n){
+  fontSize=Math.max(13,Math.min(29,fontSize+n));
+  render();
+}
+function resetFont(){fontSize=19;render();}
+
+function showModal(message){
+  document.getElementById("modalText").textContent=message;
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+  document.getElementById("modal").classList.remove("show");
+}
+
+function finishSection(){
+  if(!confirm("هل أنت متأكد من إنهاء القسم؟ لن تتمكن من الرجوع إليه بعد ذلك."))return;
+  locked[section]=true;
+  if(section===SECTION_COUNT-1){
+    clearInterval(timerInterval);
+    showModal("انتهى الاختبار. شكرًا لإكمالك اختبار مِعيار.");
+    return;
+  }
+  section++;
+  current=0;
+  seconds=SECTION_SECONDS;
+  startTimer();
+  render();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  updateTimer();
+  timerInterval=setInterval(()=>{
+    seconds--;
+    updateTimer();
+    if(seconds<=0){
+      clearInterval(timerInterval);
+      locked[section]=true;
+      if(section<SECTION_COUNT-1){
+        alert("انتهى وقت القسم. سيتم الانتقال إلى القسم التالي.");
+        section++;
+        current=0;
+        seconds=SECTION_SECONDS;
+        startTimer();
+        render();
+      }else{
+        showModal("انتهى وقت الاختبار.");
+      }
+    }
+  },1000);
+}
+function updateTimer(){
+  const m=Math.floor(seconds/60);
+  const s=seconds%60;
+  document.getElementById("timer").textContent=
+    String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+startTimer();
+</script>
+</body>
+</html>

@@ -159,13 +159,83 @@ let reviews = Array.from({length:SECTION_COUNT},()=>Array(QUESTIONS_PER_SECTION)
 let locked = Array(SECTION_COUNT).fill(false);
 let timerInterval;
 
-const questions = Array.from({length:SECTION_COUNT},()=> 
-  Array.from({length:QUESTIONS_PER_SECTION},()=>({
+const questions = Array.from({length:SECTION_COUNT},(_,sectionIndex)=>
+  Array.from({length:QUESTIONS_PER_SECTION},(_,questionIndex)=>({
     title:"",
     options:["","","",""],
     type:""
   }))
 );
+
+questions[0].splice(0,11,
+  {
+    title:"ما العدد الذي ١٠ أضعاف آحاده + عشراته يساوي ١٠ أضعاف عشراته + آحاده؟",
+    options:["١١","١٢","١٣","١٤"],
+    type:"كمي",
+    correct:0
+  },
+  {
+    title:"٠٥٩٩٨٧٨ × ٣٧٥٧٦٥ × ٤٥٣٢، ما الرقم في خانة الآحاد؟",
+    options:["صفر","١","٢","٣"],
+    type:"كمي",
+    correct:0
+  },
+  {
+    title:"ما مجموع أرقام العدد ٩٩٩²؟",
+    options:["٧٢","١٨","٢٧","٥٤"],
+    type:"كمي",
+    correct:2
+  },
+  {
+    title:"أوجد قيمة المقدار: (٠٫٢ × ٠٫٢ + ٠٫١ × ٠٫١) ÷ (٠٫٤ × ٠٫٤ + ٠٫٢ × ٠٫٢)",
+    options:["١/٤","١/٢","٢","٤"],
+    type:"كمي",
+    correct:0
+  },
+  {
+    title:"قارن بين: القيمة الأولى: ٨¹⁰، القيمة الثانية: (٣⁴)⁵",
+    options:["القيمة الأولى أكبر","القيمة الثانية أكبر","القيمتان متساويتان","المعطيات غير كافية"],
+    type:"كمي",
+    correct:1
+  },
+  {
+    title:"قارن بين: القيمة الأولى: حجم ١٠ مكعبات طول حرف كل منها ٠٫٥ سم. القيمة الثانية: حجم مكعب طول حرفه ٢ سم.",
+    options:["القيمة الأولى أكبر","القيمة الثانية أكبر","القيمتان متساويتان","المعطيات غير كافية"],
+    type:"كمي",
+    correct:1
+  },
+  {
+    title:"غرفة أبعادها ٦ م، ٩ م، وضع فيها سجاد دائري الشكل نصف قطر السجادة ١٫٥ م، ما أكبر عدد من السجاد يمكن فرشه داخل الغرفة؟",
+    options:["١","٤","٦","٨"],
+    type:"كمي",
+    correct:2
+  },
+  {
+    title:"في الشكل التالي، أوجد قيمة س.",
+    options:["٦٢°","١٩٨°","٢٦٢°","٢٩٨°"],
+    type:"كمي",
+    correct:3
+  },
+  {
+    title:"ما عدد الطلاب الحاصلين على ٦٠ درجة؟",
+    options:["٨٧","٥٥","٤٥","٤١"],
+    type:"كمي",
+    correct:1
+  },
+  {
+    title:"أوجد الفرق بين أعلى وأقل قيمة للملابس المستعملة؟",
+    options:["٤٠٠","٤٥٠","٥٠٠","٥٢٥"],
+    type:"كمي",
+    correct:0
+  },
+  {
+    title:"أوجد قيمة: (أ/ب)² × (ب/أ)³ × (أ/ب)⁴ × (ب/أ)⁵",
+    options:["١","أ²/ب²","ب²/أ²","أ/ب"],
+    type:"كمي",
+    correct:2
+  }
+);
+
 
 const letters=["أ","ب","ج","د"];
 
